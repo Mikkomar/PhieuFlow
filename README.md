@@ -116,7 +116,7 @@ Each record is a numbered Markdown file in [`docs/adr/`](docs/adr/).
 ### .NET SDK 10.0 or later
 
 Every project targets `net10.0`. The AppHost builds with `Aspire.AppHost.Sdk`
-13.5.2. Aspire restores as normal NuGet packages. You do not need the separate
+13.6.5. Aspire restores as normal NuGet packages. You do not need the separate
 `aspire` CLI. `AspireUseCliBundle` is off in
 [`PhieuFlow.AppHost.csproj`](src/PhieuFlow.AppHost/PhieuFlow.AppHost.csproj).
 

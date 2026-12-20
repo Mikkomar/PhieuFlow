@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.5.2">
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -17,12 +17,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.5.2" />
-    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="13.5.2" />
+    <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.6.5" />
+    <!-- Transitive pin: 10.0.15 and earlier carry GHSA-jhxf-6qff-p2jg. Remove once Aspire pulls 10.0.16+. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="13.6.5" />
     <!-- Aspire.Hosting.Keycloak has no stable release yet; pin the preview from the
-         same 13.5.2 build line as the SDK / Aspire.Hosting.SqlServer, and bump it in
+         same 13.6.5 build line as the SDK / Aspire.Hosting.SqlServer, and bump it in
          lockstep with them (no Directory.Packages.props to enforce it). -->
-    <PackageReference Include="Aspire.Hosting.Keycloak" Version="13.5.2-preview.1.26421.6" />
+    <PackageReference Include="Aspire.Hosting.Keycloak" Version="13.6.5-preview.1.26559.7" />
   </ItemGroup>
 
   <ItemGroup>
