@@ -490,3 +490,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Server scripts stay on the machines that use them
+/deploy/phieuflow-deploy*
+/deploy/server-setup.sh

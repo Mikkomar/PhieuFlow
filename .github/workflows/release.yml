@@ -1,0 +1,54 @@
+# A push to "release" builds the form-builder and the form-filler as container images and
+# publishes them to GitHub's container registry. Pushes to other branches publish nothing.
+name: Build and release
+
+on:
+  push:
+    branches: [release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Keeps each tag a plain image instead of an index with extra build records
+  BUILDX_NO_DEFAULT_ATTESTATIONS: 1
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    env:
+      # Registry names must be lower case
+      REGISTRY: ghcr.io/mikkomar
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          build() { # target, image
+            docker build --pull --target "$1" --tag "$REGISTRY/$2:$GITHUB_SHA" \
+              --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+              --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+          }
+          build formbuilder phieuflow-formbuilder
+          build formfiller phieuflow-formfiller
+      - name: Sign in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      # The "release" tag moves only after both images are uploaded
+      - name: Publish
+        run: |
+          for image in phieuflow-formbuilder phieuflow-formfiller; do docker push "$REGISTRY/$image:$GITHUB_SHA"; done
+          for image in phieuflow-formbuilder phieuflow-formfiller; do
+            docker tag "$REGISTRY/$image:$GITHUB_SHA" "$REGISTRY/$image:release"
+            docker push "$REGISTRY/$image:release"
+          done

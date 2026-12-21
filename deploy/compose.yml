@@ -30,7 +30,7 @@ x-app: &app
 services:
   formbuilder:
     <<: *app
-    image: phieuflow-formbuilder
+    image: ${FORMBUILDER_IMAGE:-phieuflow-formbuilder}
     build:
       context: ..
       target: formbuilder
@@ -41,7 +41,7 @@ services:
 
   formfiller:
     <<: *app
-    image: phieuflow-formfiller
+    image: ${FORMFILLER_IMAGE:-phieuflow-formfiller}
     build:
       context: ..
       target: formfiller

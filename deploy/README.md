@@ -82,6 +82,11 @@ If the proxy runs in a container, it cannot reach `127.0.0.1` on the host. Remov
 `ports` entries, connect the proxy container to the `phieuflow_default` network, and
 use `http://formbuilder:8080` and `http://formfiller:8080`.
 
+## Release images
+
+A push to the `release` branch builds both images on GitHub and publishes them to its
+container registry. Pushes to other branches publish nothing.
+
 ## Update
 
 Repeat steps 1 to 3. To be able to go back, tag the old images on the server first:
