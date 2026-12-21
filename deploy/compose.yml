@@ -1,0 +1,55 @@
+# FormBuilder and FormFiller in demo mode, behind a reverse proxy on the same host.
+# See README.md in this folder.
+name: phieuflow
+
+x-app: &app
+  restart: unless-stopped
+  mem_limit: 256m
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  environment:
+    UseDemoMode: "true"
+    HealthChecks__Expose: "true"
+    # Trust X-Forwarded-For and X-Forwarded-Proto. Safe only while the ports below stay on
+    # 127.0.0.1, so that every request comes through the proxy.
+    ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 30s
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  formbuilder:
+    <<: *app
+    image: phieuflow-formbuilder
+    build:
+      context: ..
+      target: formbuilder
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - formbuilder-keys:/home/app/.aspnet/DataProtection-Keys
+
+  formfiller:
+    <<: *app
+    image: phieuflow-formfiller
+    build:
+      context: ..
+      target: formfiller
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - formfiller-keys:/home/app/.aspnet/DataProtection-Keys
+
+volumes:
+  formbuilder-keys:
+  formfiller-keys:

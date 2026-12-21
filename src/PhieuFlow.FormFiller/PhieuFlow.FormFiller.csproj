@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
+    <ProjectReference Include="..\PhieuFlow.Demo\PhieuFlow.Demo.csproj" />
     <ProjectReference Include="..\PhieuFlow.Hub.Contracts\PhieuFlow.Hub.Contracts.csproj" />
     <ProjectReference Include="..\PhieuFlow.ServiceAuth\PhieuFlow.ServiceAuth.csproj" />
     <ProjectReference Include="..\PhieuFlow.ServiceDefaults\PhieuFlow.ServiceDefaults.csproj" />
@@ -20,7 +21,8 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
-  <Target Name="BuildTailwindCss" BeforeTargets="Build">
+  <!-- The Dockerfile builds the CSS in a Node stage and sets SkipTailwindBuild. -->
+  <Target Name="BuildTailwindCss" BeforeTargets="Build" Condition="'$(SkipTailwindBuild)' != 'true'">
     <Exec Command="npm run build:css" WorkingDirectory="$(MSBuildProjectDirectory)\..\.." />
   </Target>
 

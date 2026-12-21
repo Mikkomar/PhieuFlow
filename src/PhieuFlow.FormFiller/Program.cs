@@ -1,30 +1,17 @@
 using Serilog;
-using PhieuFlow.FormFiller.Clients;
+using PhieuFlow.FormFiller;
 using PhieuFlow.FormFiller.Components;
-using PhieuFlow.FormFiller.Submissions;
 using PhieuFlow.Hub.Contracts.Submissions;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 
-// RabbitMqSubmissionPublisher declares the durable submission queue and publishes to it.
-builder.AddRabbitMQClient(connectionName: "rabbitmq");
-
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// Get an OAuth2 client-credentials token from Keycloak, scoped to published-forms:read,
-// and attach it to every Hub call.
-builder.AddKeycloakClientCredentials(defaultScope: "published-forms:read");
-
-builder.Services.AddHttpClient<IHubFormsClient, HubFormsClient>(client =>
-{
-    client.BaseAddress = new Uri("https+http://hub");
-})
-.AddClientCredentialsToken();
-
-builder.Services.AddScoped<ISubmissionPublisher, RabbitMqSubmissionPublisher>();
+// The Hub, Keycloak and RabbitMQ, or the in-memory stand-ins when UseDemoMode is true.
+builder.AddFormFillerIntegrations();
 
 // The submission is published without waiting for a result, so FillPage must check it
 // against each question's constraints first. The Hub consumer runs the same validator.

@@ -1,0 +1,15 @@
+**/bin
+**/obj
+**/node_modules
+**/.env*
+**/*.user
+**/tailwind.generated.css
+.git
+.claude
+.vs
+.idea
+.vscode
+design
+docs
+tests
+deploy

@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@inject DemoMode DemoMode
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -18,9 +19,15 @@
 </head>
 
 <body class="font-sans bg-page-bg text-text antialiased">
-    <Routes @rendermode="InteractiveServer" />
+    <Routes @rendermode="_renderMode" />
     <ReconnectModal />
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>
 
 </html>
+
+@code {
+    // Demo forms live in the circuit's scope. A prerender has its own scope, so a form created
+    // while prerendering /forms/new would be gone before the circuit opens it.
+    private IComponentRenderMode _renderMode => new InteractiveServerRenderMode(prerender: !DemoMode.Enabled);
+}

@@ -3,6 +3,7 @@
 @inject ISubmissionPublisher SubmissionPublisher
 @inject SubmissionAnswersValidator SubmissionAnswersValidator
 @inject ILogger<FillPage> Logger
+@inject DemoMode DemoMode
 
 @if (_loading)
 {
@@ -20,8 +21,16 @@ else if (_submitted)
         </div>
 
         <div class="flex flex-col gap-[6px]">
-            <h1 class="text-[20px] font-semibold tracking-[-0.015em] text-text">Your response was received</h1>
-            <p class="text-[13.5px] leading-[1.6] text-text-soft">Thanks for filling out @_form.Title. You can close this tab.</p>
+            @if (DemoMode.Enabled)
+            {
+                <h1 class="text-[20px] font-semibold tracking-[-0.015em] text-text">Demo: your response was not saved</h1>
+                <p class="text-[13.5px] leading-[1.6] text-text-soft">Your answers to @_form.Title passed every check and were then discarded.</p>
+            }
+            else
+            {
+                <h1 class="text-[20px] font-semibold tracking-[-0.015em] text-text">Your response was received</h1>
+                <p class="text-[13.5px] leading-[1.6] text-text-soft">Thanks for filling out @_form.Title. You can close this tab.</p>
+            }
         </div>
     </div>
 }

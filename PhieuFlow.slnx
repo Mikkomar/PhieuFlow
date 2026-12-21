@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/PhieuFlow.Core/PhieuFlow.Core.csproj" />
+    <Project Path="src/PhieuFlow.Demo/PhieuFlow.Demo.csproj" />
     <Project Path="src/PhieuFlow.FormBuilder/PhieuFlow.FormBuilder.csproj" />
     <Project Path="src/PhieuFlow.FormFiller/PhieuFlow.FormFiller.csproj" />
     <Project Path="src/PhieuFlow.Hub.Contracts/PhieuFlow.Hub.Contracts.csproj" />

@@ -1,5 +1,5 @@
 using Serilog;
-using PhieuFlow.FormBuilder.Clients;
+using PhieuFlow.FormBuilder;
 using PhieuFlow.FormBuilder.Components;
 using PhieuFlow.FormBuilder.Services;
 
@@ -10,14 +10,8 @@ builder.AddServiceDefaults();
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// Get an OAuth2 client-credentials token from Keycloak and attach it to every Hub call.
-builder.AddKeycloakClientCredentials(defaultScope: "forms:write");
-
-builder.Services.AddHttpClient<IHubFormsClient, HubFormsClient>(client =>
-{
-    client.BaseAddress = new Uri("https+http://hub");
-})
-.AddClientCredentialsToken();
+// The Hub and Keycloak, or the in-memory stand-ins when UseDemoMode is true.
+builder.AddFormBuilderIntegrations();
 
 builder.Services.AddScoped<IFormsService, FormsService>();
 

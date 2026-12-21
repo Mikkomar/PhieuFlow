@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
@@ -113,8 +114,9 @@ public static class Extensions
     public static WebApplication MapDefaultEndpoints(this WebApplication app)
     {
         // Exposing health-check endpoints outside development has security implications.
-        // See https://aka.ms/aspire/healthchecks before enabling them there.
-        if (app.Environment.IsDevelopment())
+        // See https://aka.ms/aspire/healthchecks before enabling them there. The containers set
+        // HealthChecks:Expose, because Docker probes these endpoints.
+        if (app.Environment.IsDevelopment() || app.Configuration.GetValue("HealthChecks:Expose", false))
         {
             // Readiness: all checks must pass.
             app.MapHealthChecks(HealthEndpointPath);

@@ -76,6 +76,7 @@ claim on every endpoint.
 | `PhieuFlow.Ui` | Shared Blazor component library. Both UIs reference it. |
 | `PhieuFlow.MigrationService` | Applies the EF Core migrations at startup. |
 | `PhieuFlow.SeedService` | Loads sample forms. Local development only. |
+| `PhieuFlow.Demo` | Sample forms for demo mode. Both UIs reference it. |
 | `PhieuFlow.ServiceAuth` | Requests and caches client-credentials tokens for the two UIs. |
 | `PhieuFlow.ServiceDefaults` | Shared Aspire configuration: health checks, telemetry, and resilience. |
 | `PhieuFlow.AppHost` | .NET Aspire orchestration for every service and container. |
@@ -110,6 +111,7 @@ Each record is a numbered Markdown file in [`docs/adr/`](docs/adr/).
 | [0009](docs/adr/0009-submission-consumer-topology-and-idempotency.md) | A `BackgroundService` in the Hub consumes the queue with manual ack, a dead-letter exchange, a delivery limit, and an inbox table. |
 | [0010](docs/adr/0010-server-side-submission-revalidation.md) | The Hub consumer re-validates each submission against the published version. An invalid message goes to the dead-letter queue. |
 | [0011](docs/adr/0011-client-side-pre-publish-validation.md) | The form-builder runs the publish rules locally before it calls the Hub. The Hub still validates on the real publish. |
+| [0012](docs/adr/0012-demo-mode-for-single-server-hosting.md) | `UseDemoMode` replaces the Hub, Keycloak and RabbitMQ with in-memory stand-ins, so the two UIs can run alone. |
 
 ## Prerequisites
 
@@ -171,6 +173,18 @@ Aspire starts SQL Server, RabbitMQ, Keycloak, the migration service, the seed
 service, the Hub, the form-builder, and the form-filler. The Aspire dashboard
 shows every service URL and every log. Docker must run first. See
 [Prerequisites](#prerequisites).
+
+## Run the UIs alone in demo mode
+
+Set `UseDemoMode=true` to run the form-builder or the form-filler without the Hub,
+SQL Server, Keycloak and RabbitMQ (ADR 0012). The apps show sample forms, and nothing
+is saved:
+
+```
+UseDemoMode=true dotnet run --project src/PhieuFlow.FormBuilder
+```
+
+To host both UIs in containers, see [`deploy/README.md`](deploy/README.md).
 
 ## Identity provider
 
@@ -263,6 +277,7 @@ Test names follow the convention in
 
 | Path | Contents |
 | --- | --- |
-| `src/` | The twelve service and library projects. |
+| `src/` | The thirteen service and library projects. |
 | `tests/` | The unit, integration, and end-to-end test projects, and the minimal Aspire host the integration tests share. |
+| `deploy/` | Docker Compose file and instructions for the demo. |
 | `docs/adr/` | The Architecture Decision Records. |
